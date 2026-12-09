@@ -83,6 +83,7 @@ def main() -> None:
             "laya_markers_v1",
             "valen_qwen_v1",
             "valen_decision_v1",
+            "h2o_lightning_v1",
             "vjev_vision_v1",
             "rsijev_xattn_v1",
             "clef_joint_v1",
@@ -178,6 +179,23 @@ def main() -> None:
         )
     except (ValueError, OSError) as error:
         parser.error(str(error))
+    from .backend import BACKEND_ENV, resolve_backend, server_module
+    from .h2o_lightning_launch import selects_h2o
+
+    try:
+        h2o = selects_h2o(args.model, args.protocol)
+        if h2o:
+            from .h2o_lightning_launch import check_environment, launch_options
+            from .h2o_lightning_launch import validate_template as validate_h2o_template
+
+            validate_h2o_template(template)
+            checkpoint = Path(args.model)
+            if not checkpoint.is_dir():
+                checkpoint = args.workspace / "checkpoint" / args.model
+            h2o_flags = launch_options(checkpoint.resolve(), extra)
+            check_environment(resolve_backend(args.backend), args.radixflow_policy)
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
     if sys.platform in ("darwin", "win32"):
         if args.radixflow_policy != "off":
             parser.error("RadixFlow requires the native Linux vLLM backend")
@@ -194,7 +212,6 @@ def main() -> None:
             parser.error(str(error))
         if sys.platform != "linux":
             parser.error("Experimental Drex serving requires Linux and native vLLM")
-    from .backend import BACKEND_ENV, resolve_backend, server_module
 
     try:
         backend = resolve_backend(args.backend)
@@ -315,6 +332,36 @@ def main() -> None:
     plugins = ["vllm_jev_model", "vllm_jev_endpoint"]
     plugins.extend(filter(None, environment.get("VLLM_PLUGINS", "").split(",")))
     environment["VLLM_PLUGINS"] = ",".join(dict.fromkeys(plugins))
+
+    if h2o:
+        from .h2o_lightning_release import PROTOCOL
+
+        # Both entry points require full verification before engine launch.
+        environment["VLLM_USE_V2_MODEL_RUNNER"] = "0"
+        environment[ENVIRONMENT] = json.dumps(template.config)
+        prepare = [
+            "-m",
+            "vllm_jev.native_models",
+            args.model,
+            "--workspace",
+            str(workspace),
+            "--protocol",
+            PROTOCOL,
+        ]
+        try:
+            subprocess.run([sys.executable, *prepare], env=environment, check=True)
+        except subprocess.CalledProcessError as error:
+            raise SystemExit(error.returncode) from None
+        command = [
+            sys.executable,
+            "-m",
+            native_entrypoint,
+            "serve",
+            str(checkpoint.resolve()),
+            *h2o_flags,
+        ]
+        os.execvpe(sys.executable, command, environment)
+        return
 
     from .laya_export import MODELS as LAYA_MODELS
     from .public_models import PROFILES

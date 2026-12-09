@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 
 import torch
@@ -82,6 +83,14 @@ def verify_files(
 
 def verify(path: Path, *, full: bool = True) -> dict:
     path = path.resolve()
+    from .h2o_lightning_release import MANIFEST as H2O_MANIFEST
+
+    if os.path.lexists(path / H2O_MANIFEST) or os.path.lexists(
+        path / "h2o_lightning_release_config.json"
+    ):
+        from .h2o_lightning_export import verify_h2o_lightning
+
+        return verify_h2o_lightning(path, full=full)
     if (path / "jevany_pointer_manifest.json").is_file():
         from .jevany_export import verify_jevany_pointer
 

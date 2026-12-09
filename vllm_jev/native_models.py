@@ -84,6 +84,10 @@ def _publish(
 
 
 def prepare(model_id: str, workspace: Path, protocol: str = "auto") -> Path:
+    from .h2o_lightning_launch import selects_h2o
+
+    if selects_h2o(model_id, protocol):
+        return _prepare(model_id, workspace, protocol)
     if model_id in PROFILES:
         model_id = PROFILES[model_id][0]
     validate_repo_id(model_id)
@@ -126,6 +130,17 @@ def prepare(model_id: str, workspace: Path, protocol: str = "auto") -> Path:
 
 
 def _prepare(model_id: str, workspace: Path, protocol: str) -> Path:
+    from .h2o_lightning_launch import selects_h2o
+
+    if selects_h2o(model_id, protocol):
+        from .h2o_lightning_export import prepare_h2o_lightning, verify_h2o_lightning
+
+        checkpoint = Path(model_id)
+        if checkpoint.is_dir():
+            verify_h2o_lightning(checkpoint.resolve(), full=True)
+            return checkpoint.resolve()
+        return prepare_h2o_lightning(model_id, workspace, protocol)
+
     from .drex_export import (
         MODEL_ID as DREX_MODEL_ID,
     )
@@ -863,6 +878,7 @@ def main() -> None:
             "laya_markers_v1",
             "valen_qwen_v1",
             "valen_decision_v1",
+            "h2o_lightning_v1",
             "vjev_vision_v1",
             "rsijev_xattn_v1",
             "clef_joint_v1",

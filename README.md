@@ -69,7 +69,7 @@ vLLM Jev serves compatible Jev-style checkpoints through [vLLM](https://github.c
 - **Apple Silicon preview:** run supported text models through MLX or PyTorch MPS, and Valen multimodal decisions through MLX.
 - **Windows CPU (experimental):** twenty-four validated text/JSON checkpoints: the three Laya releases, Tiny-Jev and Tiny-Jev-1.7B, OpenJev-0.6B, Open-Jev-2B, Decider-0.8B/2B, Decider-4B Q4_K_M, JevK5-2B, JevK5-Lite, JevK5 4B/9B Q5_K_M, Kev-0.6B/0.8B, This-That 1.0/1.1/1.2, Mica-v0.1-4B Q5_K_M, Decision-0.8B Q8_0, Bruv1-0.8B FP32, Decision-4B Q4_K_M and RSI v1.0-0.8B FP32. See the [Windows guide](docs/guide.md#windows-cpu-experimental) and [Tiny 1.7B / JevK5 9B acceptance](docs/windows-tiny17-jev9.md) for isolated environments and limits.
 - **Structured decisions:** Choice, Noul (yes/no), and Score (ordered levels) over HTTP.
-- **Multimodal inference:** Valen, vjev, RSI-Jev v4.0-VL, JevAny Pointer, and Clef accept text and images. Valen-Preview and Clef also accept [short videos](docs/guide.md#video-input); [Valen-Decision-1.5](docs/guide.md#valen-decision-15) answers every question about a state in one pass and adds `bbox` questions that return a box over an image. Platform availability and request formats are model-specific.
+- **Multimodal inference:** Valen, H2O-Lightning-4B, vjev, RSI-Jev v4.0-VL, JevAny Pointer, and Clef accept text and images. Valen-Preview and Clef also accept [short videos](docs/guide.md#video-input); [Valen-Decision-1.5](docs/guide.md#valen-decision-15) answers every question about a state in one pass and adds `bbox` questions that return a box over an image. Platform availability and request formats are model-specific.
 - **RadixFlow (experimental, opt-in):** bounded admission and state-ready traversal fill shared-prefix execution rounds. See [configuration](docs/radixflow.md) and [pressure-test results](docs/radixflow-benchmarks.md).
 - **Automatic setup:** start a supported Hugging Face model ID with one command.
 
@@ -163,6 +163,7 @@ Windows precision and quantization notes beside model names are part of the supp
 | [lostargon/Tiny-Jev-1.7B](https://huggingface.co/lostargon/Tiny-Jev-1.7B) (Windows: FP32) | Text | Windows | `vllm-jev serve lostargon/Tiny-Jev-1.7B` |
 | [Valen-Team/Valen-Preview-0923](https://huggingface.co/Valen-Team/Valen-Preview-0923) | Text, images, video | Linux (CUDA; Ascend text only), Mac | `vllm-jev serve Valen-Team/Valen-Preview-0923` |
 | [Valen-Team/Valen-Decision-1.5-0.8B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-0.8B) … [27B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-27B) | Text, images, boxes | Linux (CUDA) | `vllm-jev serve Valen-Team/Valen-Decision-1.5-0.8B` |
+| [h2oai/h2o-lightning-4b](https://huggingface.co/h2oai/h2o-lightning-4b/tree/708e93926a034195d908e033fcb796c55398a6f5) (v1.4.2) | Text, images | Linux (NVIDIA CUDA) | `vllm-jev serve h2oai/h2o-lightning-4b` |
 | [yah01/vjev-vision](https://huggingface.co/yah01/vjev-vision) | Text, images | Linux (CUDA; Ascend text only) | `vllm-jev serve yah01/vjev-vision` |
 | [yah01/vjev-vision-pilot](https://huggingface.co/yah01/vjev-vision-pilot) | Text, images | Linux (CUDA; Ascend text only) | `vllm-jev serve yah01/vjev-vision-pilot` |
 | [shgao/rsi-jev-v4.0-vl-qwen3.5-2b](https://huggingface.co/shgao/rsi-jev-v4.0-vl-qwen3.5-2b) | Text, images | Linux (CUDA, Ascend) | `vllm-jev serve shgao/rsi-jev-v4.0-vl-qwen3.5-2b` |
@@ -181,6 +182,16 @@ Valen-Decision-1.5 covers five pinned releases. The contributor reports GPU chec
 The RSI-Jev Linux adapter was contributed by [Shanghua Gao (PR #2)](https://github.com/mode-io/vllm-jev/pull/2), and the Clef adapter by [Arcobalneo (PR #4)](https://github.com/mode-io/vllm-jev/pull/4). See the [RSI-Jev](docs/guide.md#rsi-jev) and [Clef](docs/guide.md#clef) guides for input limits and request formats.
 
 The JevAny Pointer adapter was contributed by [heshien / AsirAsir02 (PR #9)](https://github.com/mode-io/vllm-jev/pull/9). See the [JevAny guide](docs/guide.md#jevany-pointer) for requests and limits.
+
+**H2O-Lightning-4B** serves v1.4.2 at `708e93926a034195d908e033fcb796c55398a6f5`. The Hub command above prepares that revision automatically. To serve an offline copy, export it to a new directory first.
+
+```bash
+python -m vllm_jev.h2o_lightning_export --source /models/h2o-lightning-4b-v1.4.2 \
+  --output /models/h2o-lightning-4b-exported
+vllm-jev serve /models/h2o-lightning-4b-exported
+```
+
+Send Choice, Noul or Score questions to `POST /v1/systemone`. Each request defaults to `"attention_mode": "bidirectional"` and can select `"causal"`. Include up to four inline PNG/JPEG images through `images`, named `assets` or embedded state images. A `box` question returns HTTP 422. Prefix caching, chunked prefill and RadixFlow are disabled. Mac, Windows, Linux CPU, Ascend and the H2O v2 series are unsupported. Both `FLASH_ATTN` and `TRITON_ATTN` passed all four gates on NVIDIA H20-3e. [Request example](docs/guide.md#h2o-lightning-4b) · [Validation results](docs/h2o-lightning-validation.md)
 
 ### Additional decision models (experimental)
 

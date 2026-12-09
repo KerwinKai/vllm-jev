@@ -17,6 +17,9 @@ checkpoints/
 public/
 results/
 benchmarks/
+!/docs/benchmarks/
+/docs/benchmarks/*
+!/docs/benchmarks/h2o-lightning-4b-h20-3e.json
 local_tests/
 .github/workflows/
 *.log

@@ -48,23 +48,28 @@ async def _gather_cancel_on_error(coroutines):
     except BaseException:
         for task in tasks:
             task.cancel()
-        await asyncio.gather(*tasks, return_exceptions=True)
+        await _finish_on_cancel(asyncio.gather(*tasks, return_exceptions=True))
+        raise
+
+
+async def _finish_on_cancel(work):
+    """Keep the caller's resource slot until its CPU work or cleanup completes."""
+    task = asyncio.ensure_future(work)
+    try:
+        return await asyncio.shield(task)
+    except asyncio.CancelledError:
+        while not task.done():
+            with suppress(Exception, asyncio.CancelledError):
+                await asyncio.shield(task)
+        with suppress(Exception, asyncio.CancelledError):
+            task.result()
         raise
 
 
 async def _compile_serialized(lock, compile_payload, payload):
     """Retain the processor slot until a cancelled CPU worker has finished."""
     async with lock:
-        task = asyncio.create_task(asyncio.to_thread(compile_payload, payload))
-        try:
-            return await asyncio.shield(task)
-        except asyncio.CancelledError:
-            while not task.done():
-                with suppress(Exception, asyncio.CancelledError):
-                    await asyncio.shield(task)
-            with suppress(Exception):
-                task.result()
-            raise
+        return await _finish_on_cancel(asyncio.to_thread(compile_payload, payload))
 
 
 class _JevService:
@@ -491,7 +496,7 @@ async def _system_one(payload: SystemOneRequest, service: _JevService) -> dict:
 
 class JevEndpointPlugin:
     name = "vllm_jev_endpoint"
-    required_tasks = ("classify", "token_embed")
+    required_tasks = ("classify", "token_embed", "embed")
 
     def attach_router(self, app: FastAPI) -> None:
         template = current_template()
@@ -551,6 +556,21 @@ class JevEndpointPlugin:
         @load_aware_call
         async def system_one(payload: SystemOneRequest, raw_request: Request):
             try:
+                h2o = getattr(raw_request.app.state, "vllm_h2o_lightning_service", None)
+                if h2o is not None:
+                    from .h2o_lightning import ReadinessError
+                    from .h2o_lightning_launch import validate_template
+
+                    validate_template(template)
+                    payload.h2o_mode()
+
+                    try:
+                        return await h2o.systemone(payload)
+                    except ReadinessError as error:
+                        raise HTTPException(
+                            status_code=503, detail=str(error)
+                        ) from error
+                payload.reject_h2o_fields()
                 service = getattr(raw_request.app.state, "vllm_jev_service", None)
                 template.validate_protocol(getattr(service, "protocol", ""))
                 if {"instruction_template", "state_template"} & template.config.keys():
@@ -665,6 +685,10 @@ class JevEndpointPlugin:
         state.vllm_rsijev_service = None
         state.vllm_clef_service = None
         state.vllm_jevany_pointer_service = None
+        state.vllm_h2o_lightning_service = None
+        from .h2o_lightning_release import MANIFEST as H2O_MANIFEST
+
+        h2o_manifest = Path(args.model) / H2O_MANIFEST
         manifest = Path(args.model) / "jev_manifest.json"
         valen_manifest = Path(args.model) / "valen_manifest.json"
         valen_decision_manifest = Path(args.model) / "valen_decision_manifest.json"
@@ -684,11 +708,32 @@ class JevEndpointPlugin:
             or rsijev_manifest.is_file()
             or clef_manifest.is_file()
             or jevany_pointer_manifest.is_file()
+            or os.path.lexists(h2o_manifest)
         ):
             return
         max_inflight = int(os.environ.get("VLLM_JEV_MAX_INFLIGHT", "128"))
         if max_inflight < 1:
             raise ValueError("VLLM_JEV_MAX_INFLIGHT must be positive")
+        if os.path.lexists(h2o_manifest):
+            from .h2o_lightning import H2OLightningService
+            from .h2o_lightning_export import verify_h2o_lightning, verify_tokenizer
+            from .h2o_lightning_launch import validate_template
+            from .h2o_lightning_release import MODEL_ID
+            from .h2o_lightning_runtime import validate_runtime
+
+            path = Path(args.model)
+            validate_template(current_template())
+            validate_runtime(engine_client.vllm_config)
+            verify_h2o_lightning(path, full=True)
+            verify_tokenizer(path, engine_client.get_tokenizer())
+            state.vllm_h2o_lightning_service = H2OLightningService(
+                engine_client,
+                path,
+                getattr(args, "served_model_name", None) or MODEL_ID,
+                engine_client.model_config.max_model_len,
+                max_inflight,
+            )
+            return
         if decision_manifest.is_file():
             from .decision import DecisionService
 

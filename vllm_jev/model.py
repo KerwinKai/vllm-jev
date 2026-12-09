@@ -71,6 +71,76 @@ class VllmValenQwen35ForTokenEmbedding(
     """Native Qwen3.5 token states for Valen's shared decision head."""
 
 
+class VllmH2OLightningQwen35ForEmbedding(
+    as_embedding_model(Qwen3_5ForConditionalGeneration)
+):
+    """Qwen3.5 with per-request reading modes in the decoder attention cores."""
+
+    def __init__(self, *, vllm_config, prefix: str = "", **kwargs):
+        from .h2o_lightning_attention import LightningAttention
+        from .h2o_lightning_runtime import validate_runtime
+
+        backend = validate_runtime(vllm_config)
+        super().__init__(vllm_config=vllm_config, prefix=prefix, **kwargs)
+        layers = self.language_model.model.layers
+        expected = (["linear_attention"] * 3 + ["full_attention"]) * 8
+        if [layer.layer_type for layer in layers] != expected:
+            raise ValueError("unexpected H2O-Lightning decoder layer order")
+        self._lightning_cores = []
+        for layer in layers:
+            if layer.layer_type == "full_attention":
+                attention = layer.self_attn
+                core = attention.attn
+                if (
+                    core.attn_type != "decoder"
+                    or core.attn_backend.get_name() != backend
+                ):
+                    raise ValueError(
+                        f"H2O-Lightning requires decoder {backend} at {core.layer_name}"
+                    )
+                attention.attn = LightningAttention(core, attention.scaling)
+                self._lightning_cores.append(attention.attn)
+
+    def _init_pooler(self, vllm_config, prefix: str = ""):
+        from vllm.model_executor.layers.pooler.activations import PoolerNormalize
+        from vllm.model_executor.layers.pooler.seqwise.heads import EmbeddingPoolerHead
+        from vllm.model_executor.layers.pooler.seqwise.poolers import SequencePooler
+
+        from .h2o_lightning_attention import complete_last_rows
+
+        return SequencePooler(
+            pooling=complete_last_rows,
+            # The head applies dimensions and normalization per request. System
+            # One explicitly requests a full-width, unnormalized FP32 row.
+            head=EmbeddingPoolerHead(
+                head_dtype=vllm_config.model_config.head_dtype,
+                activation=PoolerNormalize(),
+            ),
+        )
+
+    def forward(
+        self,
+        input_ids,
+        positions,
+        intermediate_tensors=None,
+        inputs_embeds=None,
+        **kwargs,
+    ):
+        from vllm.forward_context import get_forward_context
+
+        from .h2o_lightning_attention import attention_step
+
+        with attention_step(
+            self._lightning_cores,
+            get_forward_context().attn_metadata,
+            positions,
+            kwargs.pop("token_type_ids", None),
+        ):
+            return super().forward(
+                input_ids, positions, intermediate_tensors, inputs_embeds, **kwargs
+            )
+
+
 class VllmValenDecisionQwen35ForTokenEmbedding(
     as_embedding_model(Qwen3_5ForConditionalGeneration)
 ):

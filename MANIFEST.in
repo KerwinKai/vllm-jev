@@ -1,5 +1,6 @@
 include THIRD_PARTY_NOTICES.md
 recursive-include docs *.md
+include docs/benchmarks/h2o-lightning-4b-h20-3e.json
 recursive-include docs/assets *.svg
 recursive-include licenses *.txt
 recursive-include scripts *.sh

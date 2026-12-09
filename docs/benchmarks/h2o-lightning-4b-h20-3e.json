@@ -1,0 +1,1032 @@
+{
+  "model": "h2oai/h2o-lightning-4b",
+  "scope": "v1.4.2 default-profile CUDA acceptance on NVIDIA H20-3e",
+  "flash_attn": {
+    "passed": true,
+    "backend": "FLASH_ATTN",
+    "probes": {
+      "passed": true,
+      "max_raw_error": 0.0031728060743427267,
+      "max_served_error": 0.0037413205003692385,
+      "max_raw_separation": 0.09865385401279958,
+      "questions": {
+        "outage": {
+          "raw_anchor": {
+            "true": 0.660528,
+            "false": 0.339472
+          },
+          "recovered_bidirectional": {
+            "true": 0.6573551939256573,
+            "false": 0.3426448060743427
+          },
+          "recovered_causal": {
+            "true": 0.7536785894503482,
+            "false": 0.2463214105496518
+          },
+          "served": {
+            "true": 0.6930490213224109,
+            "false": 0.30695097867758914
+          },
+          "calibrated_anchor": {
+            "true": 0.6967903418227801,
+            "false": 0.30320965817721995
+          },
+          "raw_error": 0.0031728060743427267,
+          "served_error": 0.0037413205003692385,
+          "separation": 0.09632339552469094
+        },
+        "team": {
+          "raw_anchor": {
+            "payments": 0.837725,
+            "web": 0.084879,
+            "support": 0.077396
+          },
+          "recovered_bidirectional": {
+            "payments": 0.8392294414098935,
+            "web": 0.08429661623459057,
+            "support": 0.07647394235551586
+          },
+          "recovered_causal": {
+            "payments": 0.740575587397094,
+            "web": 0.13896015929143485,
+            "support": 0.12046425331147123
+          },
+          "served": {
+            "payments": 0.9193734312787272,
+            "web": 0.042927064408455395,
+            "support": 0.03769950431281746
+          },
+          "calibrated_anchor": {
+            "payments": 0.9182727131401298,
+            "web": 0.04337472324490914,
+            "support": 0.03835256361496111
+          },
+          "raw_error": 0.0015044414098934755,
+          "served_error": 0.0011007181385973563,
+          "separation": 0.09865385401279958
+        },
+        "lost": {
+          "raw_anchor": {
+            "true": 0.133924,
+            "false": 0.866076
+          },
+          "recovered_bidirectional": {
+            "true": 0.1341310323608795,
+            "false": 0.8658689676391205
+          },
+          "recovered_causal": {
+            "true": 0.16544538571695616,
+            "false": 0.8345546142830438
+          },
+          "served": {
+            "true": 0.08857614157059092,
+            "false": 0.9114238584294091
+          },
+          "calibrated_anchor": {
+            "true": 0.08839630044561483,
+            "false": 0.9116036995543852
+          },
+          "raw_error": 0.0002070323608795166,
+          "served_error": 0.00017984112497615445,
+          "separation": 0.031314353356076685
+        },
+        "next": {
+          "raw_anchor": {
+            "wait": 0.127038,
+            "trace": 0.816318,
+            "refund": 0.056644
+          },
+          "recovered_bidirectional": {
+            "wait": 0.12750041985258398,
+            "trace": 0.8158150681895349,
+            "refund": 0.05668451195788118
+          },
+          "recovered_causal": {
+            "wait": 0.07295897278921322,
+            "trace": 0.8732118601218857,
+            "refund": 0.053829167088901154
+          },
+          "served": {
+            "wait": 0.07565360752813294,
+            "trace": 0.8986759490057283,
+            "refund": 0.02567044346613874
+          },
+          "calibrated_anchor": {
+            "wait": 0.07526174475331719,
+            "trace": 0.8991012099684976,
+            "refund": 0.02563704527818511
+          },
+          "raw_error": 0.0005029318104651237,
+          "served_error": 0.0004252609627692916,
+          "separation": 0.05739679193235081
+        },
+        "tone": {
+          "raw_anchor": {
+            "0": 0.093058,
+            "1": 0.759703,
+            "2": 0.147239
+          },
+          "recovered_bidirectional": {
+            "0": 0.09243038760089398,
+            "1": 0.7618104925118159,
+            "2": 0.14575911988729018
+          },
+          "recovered_causal": {
+            "0": 0.08720265825767631,
+            "1": 0.7037729314966142,
+            "2": 0.20902441024570947
+          },
+          "served": {
+            "0": 0.034871520014186176,
+            "1": 0.8948518671379778,
+            "2": 0.0702766128478361
+          },
+          "calibrated_anchor": {
+            "0": 0.03531911235919954,
+            "1": 0.8931361500162278,
+            "2": 0.0715447376245726
+          },
+          "raw_error": 0.002107492511815856,
+          "served_error": 0.0017157171217500045,
+          "separation": 0.0632652903584193
+        },
+        "issue": {
+          "raw_anchor": {
+            "battery": 0.044053,
+            "screen": 0.881627,
+            "support": 0.039154,
+            "none": 0.035166
+          },
+          "recovered_bidirectional": {
+            "battery": 0.04409586922807475,
+            "screen": 0.882438477361975,
+            "support": 0.03869547261249632,
+            "none": 0.03477018079745386
+          },
+          "recovered_causal": {
+            "battery": 0.045188185091629314,
+            "screen": 0.8819943810433735,
+            "support": 0.038322455151333853,
+            "none": 0.03449497871366333
+          },
+          "served": {
+            "battery": 0.017574775016362634,
+            "screen": 0.9548573138138575,
+            "support": 0.014765203511777729,
+            "none": 0.012802707658002198
+          },
+          "calibrated_anchor": {
+            "battery": 0.017565433771424138,
+            "screen": 0.9544167873513294,
+            "support": 0.015010427993238068,
+            "none": 0.01300735088400838
+          },
+          "raw_error": 0.0008114773619749549,
+          "served_error": 0.00044052646252812355,
+          "separation": 0.0010923158635545646
+        }
+      }
+    },
+    "reference_parity": {
+      "passed": true,
+      "max_abs_error": 0.006829791617182807,
+      "cases": {
+        "text/bidirectional": {
+          "passed": true,
+          "max_abs_error": 0.005262574350301641,
+          "per_question_error": {
+            "outage": 0.005262574350301641,
+            "team": 0.0007068870464768118,
+            "urgency": 0.00037762514993772145
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0
+        },
+        "text/causal": {
+          "passed": true,
+          "max_abs_error": 0.0026011007983902656,
+          "per_question_error": {
+            "outage": 0.0026011007983902656,
+            "team": 0.001551233834721999,
+            "urgency": 0.0008811452777633955
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0
+        },
+        "receipt/bidirectional": {
+          "passed": true,
+          "max_abs_error": 0.006829791617182807,
+          "per_question_error": {
+            "matches": 0.0003581640317417145,
+            "items": 0.006829791617182807,
+            "legible": 0.0010537299483652784
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0
+        },
+        "receipt/causal": {
+          "passed": true,
+          "max_abs_error": 0.001845309373007975,
+          "per_question_error": {
+            "matches": 0.0006266081720956995,
+            "items": 0.001845309373007975,
+            "legible": 0.00019945427278189598
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0
+        }
+      },
+      "request_hashes": {
+        "text/bidirectional": "e09aba2414762baaeccb3ed0ad708bc69ca9a1c869868e0bbb3c7ee933be2c9a",
+        "text/causal": "69a8a70f0b284f292d46c210238bce99ff0f6a1c7a5320de6545190c4cd6aa6e",
+        "receipt/bidirectional": "a09a22db3faa6f1b5f91fb57d2545e12df083d3f77248dc304b97f6710d65d3f",
+        "receipt/causal": "f4fc03457b5374053e030f8b54428ef9518e3794458a5c2d12470c110a0c562f"
+      }
+    },
+    "serial_concurrent": {
+      "passed": true,
+      "max_abs_error": 0.00694902371176398,
+      "cases": {
+        "text/bidirectional": {
+          "passed": true,
+          "max_abs_error": 0.00694902371176398,
+          "per_question_error": {
+            "outage": 0.00694902371176398,
+            "team": 0.0,
+            "urgency": 0.0
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 310
+        },
+        "text/causal": {
+          "passed": true,
+          "max_abs_error": 0.004208357709136079,
+          "per_question_error": {
+            "outage": 0.0,
+            "team": 0.004208357709136079,
+            "urgency": 0.0015512726861824921
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 310
+        },
+        "receipt/bidirectional": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "per_question_error": {
+            "matches": 0.0,
+            "items": 0.0,
+            "legible": 0.0
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 1489
+        },
+        "receipt/causal": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "per_question_error": {
+            "matches": 0.0,
+            "items": 0.0,
+            "legible": 0.0
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 1489
+        },
+        "images2/bidirectional": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "per_question_error": {
+            "matches": 0.0,
+            "items": 0.0,
+            "legible": 0.0
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 1711
+        },
+        "images2/causal": {
+          "passed": true,
+          "max_abs_error": 0.0030832543703303017,
+          "per_question_error": {
+            "matches": 4.09956722537963e-05,
+            "items": 0.0030832543703303017,
+            "legible": 0.000743610011279705
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 1711
+        },
+        "images4/bidirectional": {
+          "passed": true,
+          "max_abs_error": 0.0004199031479866777,
+          "per_question_error": {
+            "matches": 0.0004199031479866777,
+            "items": 0.0,
+            "legible": 0.0
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 2125
+        },
+        "images4/causal": {
+          "passed": true,
+          "max_abs_error": 0.00013657724919580172,
+          "per_question_error": {
+            "matches": 0.00013657724919580172,
+            "items": 0.0,
+            "legible": 0.0
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 2125
+        },
+        "long/bidirectional": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "per_question_error": {
+            "outage": 0.0
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 40944
+        },
+        "long/causal": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "per_question_error": {
+            "outage": 0.0
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 40944
+        },
+        "after/text/bidirectional": {
+          "passed": true,
+          "max_abs_error": 0.00012981703698954766,
+          "per_question_error": {
+            "outage": 0.0,
+            "team": 0.0,
+            "urgency": 0.00012981703698954766
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0
+        },
+        "after/receipt/causal": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "per_question_error": {
+            "matches": 0.0,
+            "items": 0.0,
+            "legible": 0.0
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0
+        }
+      },
+      "box_status": 422,
+      "concurrent_window_ns": [
+        1796554634218238450,
+        1796554643557411236
+      ]
+    },
+    "worker": {
+      "revision": "708e93926a034195d908e033fcb796c55398a6f5",
+      "reference_revision": "708e93926a034195d908e033fcb796c55398a6f5",
+      "reference_profile": "default",
+      "launch_command": "vllm-jev serve \"$H2O_EXPORT\" --port 8797 --attention-backend FLASH_ATTN",
+      "expanded_id_hashes": {
+        "text": {
+          "native": "743c66b65d9fe031c6afd0b7936718314974fd5103fe8b8b75ee4138c7edfc98",
+          "reference": "743c66b65d9fe031c6afd0b7936718314974fd5103fe8b8b75ee4138c7edfc98"
+        },
+        "receipt": {
+          "native": "e056d8f04b5afecbff16d667da1a3c621fceabf7481719cb02524d477584007e",
+          "reference": "e056d8f04b5afecbff16d667da1a3c621fceabf7481719cb02524d477584007e"
+        },
+        "images2": {
+          "native": "373bdf627fd2531a929dd1e07839f12bf1d1dccd17a43b211dc409e8226f35c7",
+          "reference": "373bdf627fd2531a929dd1e07839f12bf1d1dccd17a43b211dc409e8226f35c7"
+        },
+        "images4": {
+          "native": "87379cf1f606c554c9aa2ad64a0fa4cddab3dc2ed83060b5cb69da6b97c5632d",
+          "reference": "87379cf1f606c554c9aa2ad64a0fa4cddab3dc2ed83060b5cb69da6b97c5632d"
+        }
+      },
+      "model_runner": "MRv1",
+      "head_dtype": "float32",
+      "attention_backend": "FLASH_ATTN",
+      "max_model_len": 40960,
+      "device": "NVIDIA H20-3e",
+      "torch_version": "2.13.0+cu129",
+      "cuda_version": "12.9",
+      "vllm_version": "0.29.0+cu129",
+      "transformers_version": "5.10.4",
+      "peak_gpu_memory_bytes": 136495516160,
+      "sdpa_backend": "FLASH_ATTENTION",
+      "mixed_step": {
+        "unix_time_ns": 1796554634308589149,
+        "modes": [
+          "causal",
+          "causal",
+          "bidirectional"
+        ],
+        "prompt_lengths": [
+          106,
+          106,
+          561
+        ]
+      },
+      "passed": true
+    },
+    "expanded_id_hashes": {
+      "text": {
+        "native": "743c66b65d9fe031c6afd0b7936718314974fd5103fe8b8b75ee4138c7edfc98",
+        "reference": "743c66b65d9fe031c6afd0b7936718314974fd5103fe8b8b75ee4138c7edfc98",
+        "match": true,
+        "native_lengths": [
+          98,
+          106,
+          106
+        ],
+        "reference_lengths": [
+          98,
+          106,
+          106
+        ]
+      },
+      "receipt": {
+        "native": "e056d8f04b5afecbff16d667da1a3c621fceabf7481719cb02524d477584007e",
+        "reference": "e056d8f04b5afecbff16d667da1a3c621fceabf7481719cb02524d477584007e",
+        "match": true,
+        "native_lengths": [
+          487,
+          503,
+          499
+        ],
+        "reference_lengths": [
+          487,
+          503,
+          499
+        ]
+      },
+      "images2": {
+        "native": "373bdf627fd2531a929dd1e07839f12bf1d1dccd17a43b211dc409e8226f35c7",
+        "reference": "373bdf627fd2531a929dd1e07839f12bf1d1dccd17a43b211dc409e8226f35c7",
+        "match": true,
+        "native_lengths": [
+          561,
+          577,
+          573
+        ],
+        "reference_lengths": [
+          561,
+          577,
+          573
+        ]
+      },
+      "images4": {
+        "native": "87379cf1f606c554c9aa2ad64a0fa4cddab3dc2ed83060b5cb69da6b97c5632d",
+        "reference": "87379cf1f606c554c9aa2ad64a0fa4cddab3dc2ed83060b5cb69da6b97c5632d",
+        "match": true,
+        "native_lengths": [
+          699,
+          715,
+          711
+        ],
+        "reference_lengths": [
+          699,
+          715,
+          711
+        ]
+      }
+    }
+  },
+  "triton_attn": {
+    "passed": true,
+    "backend": "TRITON_ATTN",
+    "probes": {
+      "passed": true,
+      "max_raw_error": 0.0031728060743427267,
+      "max_served_error": 0.0037413205003692385,
+      "max_raw_separation": 0.09478351695907183,
+      "questions": {
+        "outage": {
+          "raw_anchor": {
+            "true": 0.660528,
+            "false": 0.339472
+          },
+          "recovered_bidirectional": {
+            "true": 0.6573551939256573,
+            "false": 0.3426448060743427
+          },
+          "recovered_causal": {
+            "true": 0.7511714858361483,
+            "false": 0.24882851416385163
+          },
+          "served": {
+            "true": 0.6930490213224109,
+            "false": 0.30695097867758914
+          },
+          "calibrated_anchor": {
+            "true": 0.6967903418227801,
+            "false": 0.30320965817721995
+          },
+          "raw_error": 0.0031728060743427267,
+          "served_error": 0.0037413205003692385,
+          "separation": 0.0938162919104911
+        },
+        "team": {
+          "raw_anchor": {
+            "payments": 0.837725,
+            "web": 0.084879,
+            "support": 0.077396
+          },
+          "recovered_bidirectional": {
+            "payments": 0.8392294414098935,
+            "web": 0.08429661623459057,
+            "support": 0.07647394235551586
+          },
+          "recovered_causal": {
+            "payments": 0.7444459244508217,
+            "web": 0.1364510748102811,
+            "support": 0.11910300073889726
+          },
+          "served": {
+            "payments": 0.9193734312787272,
+            "web": 0.042927064408455395,
+            "support": 0.03769950431281746
+          },
+          "calibrated_anchor": {
+            "payments": 0.9182727131401298,
+            "web": 0.04337472324490914,
+            "support": 0.03835256361496111
+          },
+          "raw_error": 0.0015044414098934755,
+          "served_error": 0.0011007181385973563,
+          "separation": 0.09478351695907183
+        },
+        "lost": {
+          "raw_anchor": {
+            "true": 0.133924,
+            "false": 0.866076
+          },
+          "recovered_bidirectional": {
+            "true": 0.13375782404898245,
+            "false": 0.8662421759510176
+          },
+          "recovered_causal": {
+            "true": 0.16355779911898521,
+            "false": 0.8364422008810147
+          },
+          "served": {
+            "true": 0.0882520186454996,
+            "false": 0.9117479813545004
+          },
+          "calibrated_anchor": {
+            "true": 0.08839630044561483,
+            "false": 0.9116036995543852
+          },
+          "raw_error": 0.00016617595101764415,
+          "served_error": 0.00014428180011523406,
+          "separation": 0.02979997507000287
+        },
+        "next": {
+          "raw_anchor": {
+            "wait": 0.127038,
+            "trace": 0.816318,
+            "refund": 0.056644
+          },
+          "recovered_bidirectional": {
+            "wait": 0.12847708465303462,
+            "trace": 0.8151381721774126,
+            "refund": 0.05638474316955265
+          },
+          "recovered_causal": {
+            "wait": 0.07319316663700322,
+            "trace": 0.8728671249871338,
+            "refund": 0.053939708375862955
+          },
+          "served": {
+            "wait": 0.07645795468255222,
+            "trace": 0.8980422171517031,
+            "refund": 0.02549982816574478
+          },
+          "calibrated_anchor": {
+            "wait": 0.07526174475331719,
+            "trace": 0.8991012099684976,
+            "refund": 0.02563704527818511
+          },
+          "raw_error": 0.0014390846530346058,
+          "served_error": 0.001196209929235026,
+          "separation": 0.057728952809721235
+        },
+        "tone": {
+          "raw_anchor": {
+            "0": 0.093058,
+            "1": 0.759703,
+            "2": 0.147239
+          },
+          "recovered_bidirectional": {
+            "0": 0.09243038760089398,
+            "1": 0.7618104925118159,
+            "2": 0.14575911988729018
+          },
+          "recovered_causal": {
+            "0": 0.0866172282331756,
+            "1": 0.702113017136526,
+            "2": 0.2112697546302984
+          },
+          "served": {
+            "0": 0.034871520014186176,
+            "1": 0.8948518671379778,
+            "2": 0.0702766128478361
+          },
+          "calibrated_anchor": {
+            "0": 0.03531911235919954,
+            "1": 0.8931361500162278,
+            "2": 0.0715447376245726
+          },
+          "raw_error": 0.002107492511815856,
+          "served_error": 0.0017157171217500045,
+          "separation": 0.06551063474300822
+        },
+        "issue": {
+          "raw_anchor": {
+            "battery": 0.044053,
+            "screen": 0.881627,
+            "support": 0.039154,
+            "none": 0.035166
+          },
+          "recovered_bidirectional": {
+            "battery": 0.04409586922807475,
+            "screen": 0.882438477361975,
+            "support": 0.03869547261249632,
+            "none": 0.03477018079745386
+          },
+          "recovered_causal": {
+            "battery": 0.04478730173948854,
+            "screen": 0.8828572508556263,
+            "support": 0.03810367597600602,
+            "none": 0.03425177142887923
+          },
+          "served": {
+            "battery": 0.017574775016362634,
+            "screen": 0.9548573138138575,
+            "support": 0.014765203511777729,
+            "none": 0.012802707658002198
+          },
+          "calibrated_anchor": {
+            "battery": 0.017565433771424138,
+            "screen": 0.9544167873513294,
+            "support": 0.015010427993238068,
+            "none": 0.01300735088400838
+          },
+          "raw_error": 0.0008114773619749549,
+          "served_error": 0.00044052646252812355,
+          "separation": 0.000691432511413792
+        }
+      }
+    },
+    "reference_parity": {
+      "passed": true,
+      "max_abs_error": 0.006829791617182807,
+      "cases": {
+        "text/bidirectional": {
+          "passed": true,
+          "max_abs_error": 0.005262574350301641,
+          "per_question_error": {
+            "outage": 0.005262574350301641,
+            "team": 0.0007068870464768118,
+            "urgency": 0.00037762514993772145
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0
+        },
+        "text/causal": {
+          "passed": true,
+          "max_abs_error": 0.003913777303961696,
+          "per_question_error": {
+            "outage": 0.0037093334916149523,
+            "team": 0.003913777303961696,
+            "urgency": 0.0006904472230780945
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0
+        },
+        "receipt/bidirectional": {
+          "passed": true,
+          "max_abs_error": 0.006829791617182807,
+          "per_question_error": {
+            "matches": 0.0003581640317417145,
+            "items": 0.006829791617182807,
+            "legible": 0.0010537299483652784
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0
+        },
+        "receipt/causal": {
+          "passed": true,
+          "max_abs_error": 0.003021622125169099,
+          "per_question_error": {
+            "matches": 0.0001500511450021058,
+            "items": 0.003021622125169099,
+            "legible": 0.0009369033298038953
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0
+        }
+      },
+      "request_hashes": {
+        "text/bidirectional": "e09aba2414762baaeccb3ed0ad708bc69ca9a1c869868e0bbb3c7ee933be2c9a",
+        "text/causal": "69a8a70f0b284f292d46c210238bce99ff0f6a1c7a5320de6545190c4cd6aa6e",
+        "receipt/bidirectional": "a09a22db3faa6f1b5f91fb57d2545e12df083d3f77248dc304b97f6710d65d3f",
+        "receipt/causal": "f4fc03457b5374053e030f8b54428ef9518e3794458a5c2d12470c110a0c562f"
+      }
+    },
+    "serial_concurrent": {
+      "passed": true,
+      "max_abs_error": 0.002172494087273713,
+      "cases": {
+        "text/bidirectional": {
+          "passed": true,
+          "max_abs_error": 0.002172494087273713,
+          "per_question_error": {
+            "outage": 0.002172494087273713,
+            "team": 0.0008734216948124152,
+            "urgency": 0.0004037145587352242
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 310
+        },
+        "text/causal": {
+          "passed": true,
+          "max_abs_error": 0.001454109087646871,
+          "per_question_error": {
+            "outage": 0.0008698548250262172,
+            "team": 0.001454109087646871,
+            "urgency": 0.0007942195591382761
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 310
+        },
+        "receipt/bidirectional": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "per_question_error": {
+            "matches": 0.0,
+            "items": 0.0,
+            "legible": 0.0
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 1489
+        },
+        "receipt/causal": {
+          "passed": true,
+          "max_abs_error": 0.001829929633199584,
+          "per_question_error": {
+            "matches": 3.074093797483801e-05,
+            "items": 0.001829929633199584,
+            "legible": 0.0006682654290448564
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 1489
+        },
+        "images2/bidirectional": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "per_question_error": {
+            "matches": 0.0,
+            "items": 0.0,
+            "legible": 0.0
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 1711
+        },
+        "images2/causal": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "per_question_error": {
+            "matches": 0.0,
+            "items": 0.0,
+            "legible": 0.0
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 1711
+        },
+        "images4/bidirectional": {
+          "passed": true,
+          "max_abs_error": 0.0004199031479866777,
+          "per_question_error": {
+            "matches": 0.0004199031479866777,
+            "items": 0.0,
+            "legible": 0.0
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 2125
+        },
+        "images4/causal": {
+          "passed": true,
+          "max_abs_error": 0.0008345000255000068,
+          "per_question_error": {
+            "matches": 0.0008345000255000068,
+            "items": 0.0,
+            "legible": 0.0
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 2125
+        },
+        "long/bidirectional": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "per_question_error": {
+            "outage": 0.0
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 40944
+        },
+        "long/causal": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "per_question_error": {
+            "outage": 0.0
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0,
+          "input_tokens": 40944
+        },
+        "after/text/bidirectional": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "per_question_error": {
+            "outage": 0.0,
+            "team": 0.0,
+            "urgency": 0.0
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0
+        },
+        "after/receipt/causal": {
+          "passed": true,
+          "max_abs_error": 0.0,
+          "per_question_error": {
+            "matches": 0.0,
+            "items": 0.0,
+            "legible": 0.0
+          },
+          "answer_mismatches": [],
+          "answer_agreement": 1.0
+        }
+      },
+      "box_status": 422,
+      "concurrent_window_ns": [
+        1796554759980930843,
+        1796554770525794641
+      ]
+    },
+    "worker": {
+      "revision": "708e93926a034195d908e033fcb796c55398a6f5",
+      "reference_revision": "708e93926a034195d908e033fcb796c55398a6f5",
+      "reference_profile": "default",
+      "launch_command": "vllm-jev serve \"$H2O_EXPORT\" --port 8798 --attention-backend TRITON_ATTN",
+      "expanded_id_hashes": {
+        "text": {
+          "native": "743c66b65d9fe031c6afd0b7936718314974fd5103fe8b8b75ee4138c7edfc98",
+          "reference": "743c66b65d9fe031c6afd0b7936718314974fd5103fe8b8b75ee4138c7edfc98"
+        },
+        "receipt": {
+          "native": "e056d8f04b5afecbff16d667da1a3c621fceabf7481719cb02524d477584007e",
+          "reference": "e056d8f04b5afecbff16d667da1a3c621fceabf7481719cb02524d477584007e"
+        },
+        "images2": {
+          "native": "373bdf627fd2531a929dd1e07839f12bf1d1dccd17a43b211dc409e8226f35c7",
+          "reference": "373bdf627fd2531a929dd1e07839f12bf1d1dccd17a43b211dc409e8226f35c7"
+        },
+        "images4": {
+          "native": "87379cf1f606c554c9aa2ad64a0fa4cddab3dc2ed83060b5cb69da6b97c5632d",
+          "reference": "87379cf1f606c554c9aa2ad64a0fa4cddab3dc2ed83060b5cb69da6b97c5632d"
+        }
+      },
+      "model_runner": "MRv1",
+      "head_dtype": "float32",
+      "attention_backend": "TRITON_ATTN",
+      "max_model_len": 40960,
+      "device": "NVIDIA H20-3e",
+      "torch_version": "2.13.0+cu129",
+      "cuda_version": "12.9",
+      "vllm_version": "0.29.0+cu129",
+      "transformers_version": "5.10.4",
+      "peak_gpu_memory_bytes": 136527090688,
+      "sdpa_backend": "FLASH_ATTENTION",
+      "mixed_step": {
+        "unix_time_ns": 1796554760151553007,
+        "modes": [
+          "bidirectional",
+          "bidirectional",
+          "bidirectional",
+          "bidirectional",
+          "bidirectional",
+          "causal"
+        ],
+        "prompt_lengths": [
+          577,
+          573,
+          98,
+          106,
+          106,
+          487
+        ]
+      },
+      "passed": true
+    },
+    "expanded_id_hashes": {
+      "text": {
+        "native": "743c66b65d9fe031c6afd0b7936718314974fd5103fe8b8b75ee4138c7edfc98",
+        "reference": "743c66b65d9fe031c6afd0b7936718314974fd5103fe8b8b75ee4138c7edfc98",
+        "match": true,
+        "native_lengths": [
+          98,
+          106,
+          106
+        ],
+        "reference_lengths": [
+          98,
+          106,
+          106
+        ]
+      },
+      "receipt": {
+        "native": "e056d8f04b5afecbff16d667da1a3c621fceabf7481719cb02524d477584007e",
+        "reference": "e056d8f04b5afecbff16d667da1a3c621fceabf7481719cb02524d477584007e",
+        "match": true,
+        "native_lengths": [
+          487,
+          503,
+          499
+        ],
+        "reference_lengths": [
+          487,
+          503,
+          499
+        ]
+      },
+      "images2": {
+        "native": "373bdf627fd2531a929dd1e07839f12bf1d1dccd17a43b211dc409e8226f35c7",
+        "reference": "373bdf627fd2531a929dd1e07839f12bf1d1dccd17a43b211dc409e8226f35c7",
+        "match": true,
+        "native_lengths": [
+          561,
+          577,
+          573
+        ],
+        "reference_lengths": [
+          561,
+          577,
+          573
+        ]
+      },
+      "images4": {
+        "native": "87379cf1f606c554c9aa2ad64a0fa4cddab3dc2ed83060b5cb69da6b97c5632d",
+        "reference": "87379cf1f606c554c9aa2ad64a0fa4cddab3dc2ed83060b5cb69da6b97c5632d",
+        "match": true,
+        "native_lengths": [
+          699,
+          715,
+          711
+        ],
+        "reference_lengths": [
+          699,
+          715,
+          711
+        ]
+      }
+    }
+  },
+  "negative_readiness_check": {
+    "passed": true,
+    "http_status": 503,
+    "detail": "H2O-Lightning readiness failed: H2O two-way probe failed (anchor error 0.09715, mode separation 0.00000)"
+  },
+  "pytest_on_h20_3e": {
+    "command": "python3 -m pytest tests/test_h2o_lightning.py tests/test_request_validation.py tests/test_decision_template.py -q",
+    "result": "303 passed, 0 skipped, 0 failed in 25.97s (including real vLLM 0.29.0 embed-only plugin discovery and SequencePooler tests)"
+  },
+  "official_shim_vs_pt_causal_crosscheck": {
+    "text_causal_max_abs_error": 0.00722,
+    "receipt_causal_max_abs_error": 0.003831,
+    "answer_agreement": 1.0,
+    "pt_ref_two_way_anchor_max_error": 0.002084,
+    "pt_ref_two_way_vs_causal_max_separation": 0.101748
+  }
+}

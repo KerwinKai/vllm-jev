@@ -290,6 +290,10 @@ def create_app(
         if service is None:
             raise HTTPException(status_code=503, detail="Jev engine unavailable")
 
+        try:
+            payload.reject_h2o_fields()
+        except ValueError as error:
+            raise HTTPException(status_code=422, detail=str(error)) from error
         stop_watching = asyncio.Event()
 
         async def disconnected():

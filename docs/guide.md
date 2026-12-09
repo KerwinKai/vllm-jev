@@ -636,6 +636,7 @@ Ascend entries have passed text API pressure tests on 910B3; Valen media on Asce
 | [lostargon/Tiny-Jev-1.7B](https://huggingface.co/lostargon/Tiny-Jev-1.7B) | Text | Windows CPU FP32 (experimental) | `vllm-jev serve lostargon/Tiny-Jev-1.7B` |
 | [Valen-Team/Valen-Preview-0923](https://huggingface.co/Valen-Team/Valen-Preview-0923) | Text + images + video | Linux (CUDA; Ascend text only), Mac | `vllm-jev serve Valen-Team/Valen-Preview-0923` |
 | [Valen-Team/Valen-Decision-1.5-0.8B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-0.8B), [2B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-2B), [4B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-4B), [9B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-9B), [27B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-27B) | Text + images + boxes | Linux (CUDA) | `vllm-jev serve Valen-Team/Valen-Decision-1.5-0.8B` |
+| [h2oai/h2o-lightning-4b](https://huggingface.co/h2oai/h2o-lightning-4b/tree/708e93926a034195d908e033fcb796c55398a6f5) (v1.4.2) | Text + images | Linux (NVIDIA CUDA) | `vllm-jev serve h2oai/h2o-lightning-4b` |
 | [yah01/vjev-vision](https://huggingface.co/yah01/vjev-vision) | Text + images | Linux (CUDA; Ascend text only) | `vllm-jev serve yah01/vjev-vision` |
 | [yah01/vjev-vision-pilot](https://huggingface.co/yah01/vjev-vision-pilot) | Text + images | Linux (CUDA; Ascend text only) | `vllm-jev serve yah01/vjev-vision-pilot` |
 | [shgao/rsi-jev-v4.0-vl-qwen3.5-2b](https://huggingface.co/shgao/rsi-jev-v4.0-vl-qwen3.5-2b) | Text + images | Linux (CUDA, Ascend) | `vllm-jev serve shgao/rsi-jev-v4.0-vl-qwen3.5-2b` |
@@ -747,6 +748,66 @@ The contributor reports the following measurements in [PR #12](https://github.co
 On the fixed set, which has 16 selected answers and 4 boxes per size, the largest probability difference between served and release bfloat16 answers was 0.028 (0.8B), 0.056 (2B) and 0.072 (4B), and no selected answer differed. The 4B run had one box at IoU 0.80 against the release's float32 box where the release's own bfloat16 box reached 0.98; over the 48 boxes of the sweep set the served 4B boxes match the release as closely as its own bfloat16 boxes do. A `--tolerance 1e-3` gate does not pass in bfloat16, for the served checkpoint or for the release compared with itself across precisions.
 
 The 9B and 27B releases are pinned and exported by the same code but were not run. These records are parity checks on drawn test images, not accuracy or latency results.
+
+### H2O-Lightning-4B
+
+On Linux with a BF16-capable NVIDIA GPU and stock vLLM 0.29.0, the Hub command downloads and verifies H2O-Lightning-4B **v1.4.2**, pinned to `708e93926a034195d908e033fcb796c55398a6f5`. Both the Hub ID and a verified export automatically select the `h2o_lightning_v1` protocol.
+
+```bash
+vllm-jev serve h2oai/h2o-lightning-4b
+```
+
+For offline serving, start from a local copy of that revision. Choose a new output directory outside the source. The exporter verifies the weights, training tokenizer, processor and label rows before publishing the checkpoint. By default it hard-links the weights when possible, so edits to either weight file affect both copies. Add `--copy` to the export command for independent files.
+
+```bash
+python -m vllm_jev.h2o_lightning_export --source /models/h2o-lightning-4b-v1.4.2 \
+  --output /models/h2o-lightning-4b-exported
+vllm-jev serve /models/h2o-lightning-4b-exported
+```
+
+Send JSON to `POST /v1/systemone` with a string, object or list in `state` and 1–64 named `questions`. Omit `attention_mode` for the default `bidirectional` reading, or set it to `causal` for that request. Clients can also set `kwargs.attention_mode`. The choice applies to the eight full-attention layers. The 24 Gated DeltaNet layers always read causally. Both modes can share one server. The JSON response includes the canonical `attention_mode` and one answer per question under its original key.
+
+- **Choice** takes 1–255 named options and returns the selected name and probabilities.
+- **Noul** returns the probability that the statement holds. Supply a question-level `threshold` between 0 and 1 to also receive a boolean `decision`.
+- **Score** takes 1–255 ordered levels and returns the expected zero-based level, its legend and the level probabilities.
+
+For an image request, this client reads `receipt.png` locally and refers to it by name in the state. The same JSON shape works for text-only requests with just `state` and `questions`.
+
+```python
+import base64
+import json
+import urllib.request
+from pathlib import Path
+
+receipt = base64.b64encode(Path("receipt.png").read_bytes()).decode("ascii")
+payload = {
+    "attention_mode": "causal",
+    "state": {"claim_total": "18.50", "evidence": "receipt_scan"},
+    "assets": {"receipt_scan": {"type": "image", "format": "png", "data_base64": receipt}},
+    "questions": {
+        "matches": {
+            "type": "noul",
+            "instructions": "Does the receipt total match the claim total?",
+            "threshold": 0.5,
+        }
+    },
+}
+request = urllib.request.Request(
+    "http://127.0.0.1:8795/v1/systemone",
+    data=json.dumps(payload).encode(),
+    headers={"Content-Type": "application/json"},
+)
+with urllib.request.urlopen(request) as response:
+    print(json.load(response)["answers"]["matches"])
+```
+
+Each request can include up to four inline PNG/JPEG images in total, each up to 16 MiB before base64 encoding. The processor caps each image at 1,638,400 pixels. Top-level `images` accepts a list of base64 data URLs. Named `assets` must be referenced literally in the state or question text and repeated references count once. Embedded image parts in the state, including `image_url` data URLs, also work. The server numbers top-level images first, then referenced assets in first-use order, then embedded images.
+
+The server runs one complete prefill per question. The default engine context is 40,960 tokens, with 40,944 available for the expanded prompt after reserving 16 tokens. The server fits long records separately to each question. `usage.input_tokens` sums the expanded lengths across all questions and `usage.output_tokens` is zero. Prefix caching, chunked prefill and RadixFlow are unsupported.
+
+A `box` question requires constrained generation and returns HTTP 422 for the entire request. Videos, remote image URLs, file paths as image inputs, multipart requests, the OpenAI Decisions alias and the Decision Index conditional re-read are outside this adapter's scope. Mac, Windows, Linux CPU, Ascend and the H2O v2 series are unsupported.
+
+The default `FLASH_ATTN` backend and the alternative selected by `--attention-backend TRITON_ATTN` each passed all four acceptance gates on NVIDIA H20-3e. On the fixed text and receipt cases, both matched every reference selection and had a maximum absolute per-option probability difference of about 0.00683. [H20-3e validation and reference methods](h2o-lightning-validation.md)
 
 ### Drex v2.0 (experimental)
 
@@ -901,7 +962,7 @@ Choose a GPU or pass regular vLLM options after the model ID:
 CUDA_VISIBLE_DEVICES=0 vllm-jev serve ZefanCai/Open-Jev-2B --port 9000
 ```
 
-On Linux, the default port is 8795 and the GPU memory budget is 90%. The default input limit is 4,096 tokens, 8,192 for Valen, 3,072 for RSI-Jev v4.0-VL, 2,048 for RSI-Jev v3.0, 16,384 for Clef, 512 for Laya English, and 1,024 for Laya multilingual and typed decisions. Run `vllm-jev serve --help=all` to see additional vLLM options.
+On Linux, the default port is 8795 and the GPU memory budget is 90%. The default input limit is 4,096 tokens, 8,192 for Valen, 3,072 for RSI-Jev v4.0-VL, 2,048 for RSI-Jev v3.0, 16,384 for Clef, 512 for Laya English, and 1,024 for Laya multilingual and typed decisions. H2O-Lightning-4B fits each question to a 40,944-token input limit. Run `vllm-jev serve --help=all` to see additional vLLM options.
 
 On macOS, `vllm-jev serve` supports `--host` and `--port`. Open-Jev-2B, OpenJev-0.6B, Tiny-Jev, and Valen use MLX; Laya uses the published PyTorch MPS runtime. Mac scores and speed may differ from Linux CUDA results.
 
@@ -1135,6 +1196,8 @@ The reply has one Choice result per request under `results`, in the same order.
 <a id="text-and-image-with-valen"></a>
 
 ### Text and images
+
+H2O-Lightning-4B accepts inline images and named assets. See the [receipt request](#h2o-lightning-4b).
 
 Start Valen, either vjev model, or RSI-Jev v4.0-VL from the tables above. Put image data URLs in `state.messages`; use a `state` string for text-only requests. RSI-Jev v4.0-VL accepts at most four images and requires its own [context limits](#rsi-jev). For a local PNG:
 
